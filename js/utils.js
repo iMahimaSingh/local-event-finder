@@ -33,5 +33,20 @@ const Utils = {
             console.error('Storage load failed:', error);
             return defaultValue;
         }
+    },
+
+    // Format date for display
+    formatDate(dateString) {
+        return new Date(dateString).toLocaleDateString('en-IN', {
+            weekday: 'short',
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+    },
+
+    // Generate unique ID
+    generateId() {
+        return `event-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
     }
 };
