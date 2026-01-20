@@ -33,5 +33,22 @@ const EventsData = {
     // Update existing event
     updateEvent(updatedEvent) {
         return { ...updatedEvent, updatedAt: new Date().toISOString() };
+    },
+
+    // Delete event by ID
+    deleteEvent(events, eventId) {
+        return events.filter(event => event.id !== eventId);
+    },
+
+    // Toggle RSVP for user
+    toggleRSVP(event, userId) {
+        const rsvps = [...event.rsvps];
+        const index = rsvps.indexOf(userId);
+        if (index > -1) {
+            rsvps.splice(index, 1);
+        } else {
+            rsvps.push(userId);
+        }
+        return { ...event, rsvps };
     }
 };
