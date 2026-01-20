@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Local Event Finder</title>
+        <link rel="stylesheet" src="style.css">
+        <script src="script.js"></script>
+    </head>
+    <body>
+        <div class="container">
+            <header class="hero">
+                <h1>Local Event Finder</h1>
+                <p>Discover Bengaluru events, workshops & meetups</p>
+            </header>
+            
+            <!-- Event Form Section -->
+            <section class="card event-form-section" data-section="create">
+                <h2>➕ Add New Event</h2>
+                <form id="eventForm" class="form-grid">
+                    <input type="hidden" id="eventId">
+                    <input id="eventName" placeholder="Event Name (ex: React Workshop)" required>
+                    <input id="eventDate" type="date" required>
+                    <input id="eventLocation" placeholder="Location (ex: Indiranagar)" required>
+                    <select id="eventCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="tech">Tech/Workshop</option>
+                        <option value="food">Food/Festival</option>
+                        <option value="music">Music/Concert</option>
+                    </select>
+                    <textarea id="eventDesc" placeholder="Description" rows="3" maxlength="200"></textarea>
+                    <input id="eventImage" placeholder="Image URL (optional)">
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Create Event</button>
+                        <button type="button" id="cancelEdit" class="btn btn-secondary hidden">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+    </body>
+</html>
