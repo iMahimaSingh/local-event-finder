@@ -4,8 +4,8 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width,initial-scale=1.0">
         <title>Local Event Finder</title>
-        <link rel="stylesheet" src="style.css">
-        <script src="script.js"></script>
+        <link rel="stylesheet" src="css/styles.css">
+       
     </head>
     <body>
         <div class="container">
@@ -36,6 +36,33 @@
                     </div>
                 </form>
             </section>
+            <!-- Events List Section -->
+        <section class="card events-section" data-section="list">
+            <div class="controls">
+                <div class="control-group">
+                    <input id="searchEvents" placeholder="🔍 Search events..." class="search-input">
+                    <select id="filterCategory" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="tech">Tech</option>
+                        <option value="food">Food</option>
+                        <option value="music">Music</option>
+                    </select>
+                </div>
+                <button id="loadSampleEvents" class="btn btn-outline">Load Sample Events</button>
+            </div>
+            <div id="eventsContainer" class="events-grid">
+                <div class="empty-state">
+                    <p>No events found. <button class="btn-link" id="loadSamplesTrigger">Load sample events</button></p>
+                </div>
+            </div>
+            <div id="pagination" class="pagination hidden"></div>
+        </section>
+    </div>
 
-    </body>
+    <script src="js/utils.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/app.js"></script>
+</body>
 </html>
+
+ 
