@@ -22,5 +22,16 @@ const EventsData = {
             console.error('Failed to load sample events:', error);
             return [];
         }
+    },
+
+    // Add new event
+    addEvent(eventData) {
+        const event = { ...eventData, id: Utils.generateId(), rsvps: [], createdAt: new Date().toISOString() };
+        return event;
+    },
+
+    // Update existing event
+    updateEvent(updatedEvent) {
+        return { ...updatedEvent, updatedAt: new Date().toISOString() };
     }
 };
