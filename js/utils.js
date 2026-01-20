@@ -1,0 +1,24 @@
+// Utility functions for consistent app behavior
+const Utils = {
+    // Save to localStorage with error handling
+    saveToStorage(key, data) {
+        try {
+            localStorage.setItem(key, JSON.stringify(data));
+            return true;
+        } catch (error) {
+            console.error('Storage save failed:', error);
+            return false;
+        }
+    },
+
+    // Load from localStorage safely
+    loadFromStorage(key, defaultValue = []) {
+        try {
+            const item = localStorage.getItem(key);
+            return item ? JSON.parse(item) : defaultValue;
+        } catch (error) {
+            console.error('Storage load failed:', error);
+            return defaultValue;
+        }
+    }
+};
