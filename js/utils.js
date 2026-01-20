@@ -1,5 +1,18 @@
 // Utility functions for consistent app behavior
 const Utils = {
+    // Debounce for search input (performance)
+    debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    },
+
     // Save to localStorage with error handling
     saveToStorage(key, data) {
         try {
