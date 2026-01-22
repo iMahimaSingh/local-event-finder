@@ -16,7 +16,8 @@ const EventsData = {
                 image: photo.thumbnailUrl,
                 description: 'Join us for an amazing evening of networking and fun in Bengaluru!',
                 rsvps: [],
-                createdAt: new Date().toISOString()
+                createdAt: new Date().toISOString(),
+                _isSample: true  // 🔥 NEW: Tag sample events
             }));
         } catch (error) {
             console.error('Failed to load sample events:', error);

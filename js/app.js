@@ -1,5 +1,3 @@
-// COMPLETE app.js - Copy-Paste READY (All fixes included)
-
 class EventFinderApp {
     constructor() {
         this.events = [];
@@ -10,7 +8,7 @@ class EventFinderApp {
 
     init() {
         this.bindEvents();
-        this.loadEvents();
+        this.loadEvents();  // Loads ONLY user-created events
         this.render();
     }
 
@@ -25,11 +23,9 @@ class EventFinderApp {
         if (searchInput) searchInput.addEventListener('input', Utils.debounce(() => this.render(), 300));
         if (filterSelect) filterSelect.addEventListener('change', () => this.render());
         
-        //  FIXED: Event delegation for buttons (NO onclick errors)
         this.bindEventButtons();
     }
 
-    //  NEW: Event delegation - replaces onclick handlers
     bindEventButtons() {
         const container = document.getElementById('eventsContainer');
         if (!container) return;
@@ -41,30 +37,45 @@ class EventFinderApp {
             const action = btn.dataset.action;
             const id = btn.dataset.id;
             
-            console.log(`🔘 ${action} clicked for ID: ${id}`);
-            
             if (action === 'rsvp') this.toggleRSVP(id);
             else if (action === 'edit') this.editEvent(id);
             else if (action === 'delete') this.deleteEvent(id);
         });
     }
 
+    // 🔥 UPDATED: Load ONLY user-created events (no samples)
     async loadEvents() {
-        this.events = Utils.loadFromStorage('events');
-        this.render();
+        // Start COMPLETELY EMPTY - no events on page load
+        this.events = [];  
+        this.render();  // Shows "No events found" message
     }
+    
 
+    // 🔥 UPDATED: Smart sample loading with category filter
     async loadSampleEvents() {
+        const selectedCategory = document.getElementById('filterCategory')?.value || '';
+        
         const sampleEvents = await EventsData.loadSampleEvents();
-        this.events = sampleEvents;
+        
+        // Filter samples by selected category (if any)
+        const filteredSamples = selectedCategory
+            ? sampleEvents.filter(e => e.category === selectedCategory)
+            : sampleEvents;
+
+        // Merge with existing user events (avoid duplicates)
+        const existingIds = new Set(this.events.map(e => e.id));
+        const merged = [
+            ...this.events,
+            ...filteredSamples.filter(e => !existingIds.has(e.id))
+        ];
+
+        this.events = merged;
         Utils.saveToStorage('events', this.events);
         this.render();
     }
 
     handleSubmit(e) {
         e.preventDefault();
-        console.log('✅ Form submitted!');
-        
         const name = document.getElementById('eventName')?.value?.trim();
         const date = document.getElementById('eventDate')?.value;
         const location = document.getElementById('eventLocation')?.value?.trim();
@@ -78,7 +89,6 @@ class EventFinderApp {
         }
 
         const formData = { name, date, location, category, description, image };
-        console.log('📝 Form data:', formData);
         
         if (this.editingId) {
             const index = this.events.findIndex(event => event.id === this.editingId);
@@ -139,7 +149,6 @@ class EventFinderApp {
         document.getElementById('eventId').value = '';
     }
 
-    //  FIXED render() - NO onclick, uses data-action delegation
     render() {
         const searchTerm = document.getElementById('searchEvents')?.value?.toLowerCase() || '';
         const categoryFilter = document.getElementById('filterCategory')?.value || '';
@@ -151,10 +160,7 @@ class EventFinderApp {
         );
 
         const container = document.getElementById('eventsContainer');
-        if (!container) {
-            console.error('❌ eventsContainer not found');
-            return;
-        }
+        if (!container) return;
 
         if (filteredEvents.length === 0) {
             container.innerHTML = `
@@ -165,7 +171,6 @@ class EventFinderApp {
             return;
         }
 
-        // NO onclick handlers - data-action buttons only
         container.innerHTML = filteredEvents.map(event => `
             <div class="event-card">
                 ${event.image ? `<img src="${event.image}" alt="${event.name}" class="event-image" onerror="this.style.display='none'">` : ''}
@@ -187,11 +192,9 @@ class EventFinderApp {
             </div>
         `).join('');
 
-        // Rebind delegation after render
         this.bindEventButtons();
     }
 }
 
-//  Simple initialization - NO complex DOM ready needed
 console.log('🚀 EventFinderApp starting...');
 window.app = new EventFinderApp();
